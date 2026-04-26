@@ -30,17 +30,7 @@ const CONFIG = {
   STORE_NAME: 'Get The Shope'
 };
 
-// ===== DATA DUMMY (dipakai jika Google Sheet belum diatur) =====
-const DUMMY_PRODUCTS = [
-  { id: 1, nama: 'Sepatu Sneakers Premium', harga: 450000, stok: 5, keterangan: 'Sepatu sneakers berkualitas tinggi dengan desain modern dan nyaman dipakai sehari-hari.', gambar_url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop' },
-  { id: 2, nama: 'Tas Ransel Waterproof', harga: 275000, stok: 0, keterangan: 'Tas ransel anti air cocok untuk sekolah, kerja, dan traveling. Kapasitas besar.', gambar_url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop' }, // Stok 0, tidak akan tampil
-  { id: 3, nama: 'Jam Tangan Elegant', harga: 850000, stok: 2, keterangan: 'Jam tangan elegan dengan tali kulit asli dan mesin quartz presisi tinggi.', gambar_url: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=300&fit=crop' },
-  { id: 4, nama: 'Kemeja Casual Slim Fit', harga: 189000, stok: 12, keterangan: 'Kemeja casual slim fit dari bahan katun premium yang adem dan nyaman.', gambar_url: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop' },
-  { id: 5, nama: 'Earphone Bluetooth TWS', harga: 320000, stok: 8, keterangan: 'Earphone wireless TWS dengan bass yang mantap dan baterai tahan lama 8 jam.', gambar_url: 'https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=400&h=300&fit=crop' },
-  { id: 6, nama: 'Dompet Kulit Asli', harga: 165000, stok: 15, keterangan: 'Dompet kulit asli dengan banyak slot kartu dan desain minimalis.', gambar_url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&h=300&fit=crop' },
-  { id: 7, nama: 'Kacamata Hitam UV400', harga: 125000, stok: 4, keterangan: 'Kacamata hitam polarized UV400 untuk melindungi mata dari sinar matahari.', gambar_url: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop' },
-  { id: 8, nama: 'Topi Baseball Cap', harga: 89000, stok: 20, keterangan: 'Topi baseball cap dengan bahan katun dan bordir berkualitas tinggi.', gambar_url: 'https://images.unsplash.com/photo-1588850561407-ed78c334e67a?w=400&h=300&fit=crop' }
-];
+// (Data dummy dihapus sesuai permintaan)
 
 // ===== STATE =====
 // Variabel-variabel yang menyimpan kondisi aplikasi saat ini
@@ -89,9 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ===== LOAD PRODUCTS =====
 async function loadProducts() {
   if (!CONFIG.GOOGLE_SHEET_CSV_URL) {
-    await new Promise(r => setTimeout(r, 800));
-    products = DUMMY_PRODUCTS;
-    renderProducts();
+    showErrorState('Tautan Google Sheet belum dikonfigurasi. Silakan periksa file app.js.');
     return;
   }
 
@@ -137,11 +125,22 @@ async function loadProducts() {
     }
   }
 
-  // Semua gagal → data dummy
-  console.warn('[Sheet] Semua metode gagal, menggunakan data demo.');
-  products = DUMMY_PRODUCTS;
-  renderProducts();
-  showToast('error', '⚠️ Sheet tidak terhubung, tampil data demo.');
+  // Semua gagal → Tampilkan pesan error
+  console.warn('[Sheet] Semua metode gagal memuat data.');
+  showErrorState('Sistem sedang memproses atau gagal terhubung ke database. Pastikan link Google Sheet benar dan tersetting "Siapa saja yang memiliki link". Silakan muat ulang halaman.');
+  showToast('error', '⚠️ Gagal memuat data produk.');
+}
+
+function showErrorState(message) {
+  if (productsLoading) productsLoading.remove();
+  productsGrid.innerHTML = `
+    <div style="text-align:center; grid-column:1/-1; padding:60px 20px; background:var(--bg-glass); border-radius:var(--radius-lg); border:1px solid var(--border-glass);">
+      <div style="font-size:3.5rem; margin-bottom:20px;">⚠️</div>
+      <h3 style="color:var(--text-main); margin-bottom:12px; font-size:1.4rem;">Gagal Memuat Data</h3>
+      <p style="color:var(--text-secondary); max-width:400px; margin:0 auto; line-height:1.6;">${message}</p>
+      <button onclick="location.reload()" style="margin-top:24px; padding:10px 20px; background:var(--gradient-1); border:none; border-radius:var(--radius-sm); color:white; font-weight:600; cursor:pointer;">Muat Ulang Halaman</button>
+    </div>
+  `;
 }
 
 // ===== COLUMN NAME MAPPING =====
