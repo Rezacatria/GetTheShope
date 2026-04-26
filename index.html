@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Get The Shope - Toko online terpercaya dengan produk berkualitas dan harga terbaik.">
+  <title>Get The Shope - Belanja Online Mudah & Cepat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#" class="logo">Get The <span>Shope</span></a>
+      <div class="header-actions">
+        <button class="cart-btn" id="cart-open-btn" aria-label="Buka Keranjang">
+          🛒 Keranjang
+          <span class="badge" id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>Temukan Produk Impianmu</h1>
+      <p>Belanja online terpercaya dengan harga terbaik. Pilih, pesan, dan terima barangmu dengan mudah!</p>
+      <a href="#products-section" class="hero-cta">🛍️ Mulai Belanja</a>
+    </div>
+  </section>
+
+  <!-- ===== Products ===== -->
+  <section id="products-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Produk Kami</h2>
+        <p>Pilihan produk terbaik untuk Anda</p>
+        <div class="line"></div>
+      </div>
+
+      <!-- ===== SEARCH & FILTER BAR ===== -->
+      <!-- Tempat user mencari produk dan mengurutkan harga -->
+      <div class="search-filter-bar">
+
+        <!-- Input pencarian berdasarkan nama produk -->
+        <input type="text" id="search-input" placeholder="🔍 Cari nama produk..." aria-label="Cari produk">
+
+        <!-- Dropdown untuk urutan harga -->
+        <select id="sort-select" aria-label="Urutkan harga">
+          <option value="default">Urutan Default</option>
+          <option value="low-high">Harga: Terendah → Termahal</option>
+          <option value="high-low">Harga: Termahal → Terendah</option>
+        </select>
+
+      </div>
+      <!-- ===== END SEARCH & FILTER BAR ===== -->
+
+      <!-- Grid produk — diisi oleh JavaScript -->
+      <div class="products-grid" id="products-grid">
+        <div class="loading" id="products-loading">
+          <div class="spinner"></div>
+          <p style="color:var(--text-secondary); font-size:0.9rem;">Memuat produk...</p>
+        </div>
+      </div>
+
+      <!-- Tombol Lihat Semua — muncul jika produk > 50 -->
+      <div class="show-all-wrap" id="show-all-wrap" style="display:none;">
+        <button class="btn-show-all" id="btn-show-all">
+          🛍️ Lihat Semua Produk
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Maps ===== -->
+  <section id="maps-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>📍 Lokasi Toko Kami</h2>
+        <p>Kunjungi toko kami secara langsung</p>
+        <div class="line"></div>
+      </div>
+      <div class="map-wrapper">
+        <!-- GANTI src iframe ini dengan link embed Google Maps toko Anda -->
+        <iframe id="store-map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.5776602073994!2d115.2054615!3d-8.5633525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd23d30624eb7d9%3A0x81d156f9d4c3a044!2sGet%20Plastic%20Learning%20Center!5e0!3m2!1sid!2sid!4v1650000000000!5m2!1sid!2sid"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 <span class="footer-brand">Get The Shope</span>. Semua hak dilindungi.</p>
+  </footer>
+
+  <!-- ===== Cart Sidebar ===== -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>🛒 Keranjang</h2>
+      <button class="cart-close" id="cart-close-btn">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <div class="empty-icon">🛒</div>
+        <p>Keranjang masih kosong</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span class="total-price" id="cart-total">Rp 0</span>
+      </div>
+      <button class="btn-checkout" id="btn-checkout" disabled>🛍️ Checkout via WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- ===== Checkout Modal ===== -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal">
+      <h2 id="modal-title">📋 Data Pemesanan</h2>
+      <p class="modal-subtitle" id="modal-subtitle">Lengkapi data di bawah ini untuk mengirim pesanan ke admin</p>
+      <div class="order-summary-box" id="order-summary-box" style="display:none;"></div>
+      <form id="checkout-form">
+        <div class="form-group">
+          <label for="cust-name">Nama Lengkap</label>
+          <input type="text" id="cust-name" placeholder="Masukkan nama lengkap Anda" required>
+        </div>
+        <div class="form-group">
+          <label for="cust-address">Alamat Pengiriman</label>
+          <textarea id="cust-address" placeholder="Masukkan alamat lengkap Anda" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="cust-phone">Nomor WhatsApp</label>
+          <input type="tel" id="cust-phone" placeholder="Contoh: 081234567890" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="btn-cancel-checkout">Batal</button>
+          <button type="submit" class="btn-send-wa">📩 Kirim Pesanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Product Detail Modal ===== -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal detail-modal-content">
+      <button class="modal-close-btn" id="btn-close-detail">✕</button>
+      <div class="detail-body">
+        <div class="detail-img-wrap">
+          <img id="detail-img" src="" alt="Product Image">
+          <div class="stock-badge" id="detail-stock" style="display:none;"></div>
+        </div>
+        <div class="detail-info">
+          <h2 id="detail-name"></h2>
+          <div class="price" id="detail-price"></div>
+          <p class="detail-desc" id="detail-desc"></p>
+          <div class="modal-actions" style="margin-top: 20px;">
+            <button class="btn-buy-now" id="detail-btn-buy">⚡ Beli Sekarang</button>
+            <button class="btn-add-cart" id="detail-btn-cart">🛒 Keranjang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Toast Container ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
